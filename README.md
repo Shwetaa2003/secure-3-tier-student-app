@@ -19,6 +19,9 @@ This is Zero-Trust 3-Tier Security - Public can't directly hit App or DB.
 # Live Proof - Working via Proxy
 
 Student Form accessible only via Proxy: http://44.192.11.235/student
+
+![Form via Proxy](Screenshot%202026-12-05%20224055.png)
+![DB Data](Screenshot%202026-12-05%20225335.png)
 Direct App access http://44.193.17.137:8080/student times out - Proves SG security!
 
 ![Student Form](Screenshot%202026-12-05%20224055.png)
