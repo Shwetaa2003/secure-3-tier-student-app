@@ -60,7 +60,7 @@ App SG sg-00d24dcb1b1bedd81 opened through   8080 ko 0.0.0.0/0.anyone will open 
 ## then (Secure):
 - Proxy SG (sg-03106a9aae84dbcfc): 80 from 0.0.0.0/0 , 22 from My IP
 - App SG (sg-00d24dcb1b1bedd81): 8080 ONLY from sg-03106a9aae84dbcfc (Proxy SG ID mistakely wrote ). 0.0.0.0 deleted this rule. Now direct on 44.193.17.137:8080 ip it shows timeout- it is the proof that data is  secure .
-- DB SG (sg-08acbcb802f1a360f): 3306 ONLY from sg-00d24dcb1b1bedd81 (App SG). DB ka 0.0.0.0 bhi delete kiya.
+- DB SG (sg-08acbcb802f1a360f): 3306 ONLY from sg-00d24dcb1b1bedd81 (App SG). DB ka 0.0.0.0 also deleted.
 
 ## In Nginx config /etc/nginx/sites-available/student proxy_pass http://44.193.17.137:8080 .
 
