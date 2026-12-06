@@ -14,8 +14,8 @@
 - Verified: `curl localhost:8080/student`
 
 ### 3. Database Setup
-- Created schema: `studentdb`
-- Created table:
+Created schema: `studentdb`
+Created table:
 ```sql
 CREATE TABLE students (
   id INT AUTO_INCREMENT PRIMARY KEY,
@@ -47,10 +47,10 @@ User -> http://44.192.11.235/student (Proxy Nginx:80) -> http://44.193.17.137:80
 Direct hit to 44.193.17.137:8080 is blocked now.
 
 ## 4. Tools / Services Used
-- AWS EC2 (2 instances), RDS MySQL, Security Groups
-- Nginx Reverse Proxy, Tomcat 9, Java 11, MySQL client
-- GitHub for report
-- Commands used: sudo systemctl restart nginx, sudo nginx -t, mysql -h ... -u admin -p, history
+ AWS EC2 (2 instances), RDS MySQL, Security Groups
+ Nginx Reverse Proxy, Tomcat 9, Java 11, MySQL client
+ GitHub for report
+ Commands used: sudo systemctl restart nginx, sudo nginx -t, mysql -h ... -u admin -p, history
 
 ## 5. Main Work - Secure SG Rules (This was toughest)
 
@@ -58,9 +58,9 @@ Direct hit to 44.193.17.137:8080 is blocked now.
 App SG sg-00d24dcb1b1bedd81 opened through   8080 ko 0.0.0.0/0.anyone will open app directly.
 
 ## then (Secure):
-- Proxy SG (sg-03106a9aae84dbcfc): 80 from 0.0.0.0/0 , 22 from My IP
-- App SG (sg-00d24dcb1b1bedd81): 8080 ONLY from sg-03106a9aae84dbcfc (Proxy SG ID mistakely wrote ). 0.0.0.0 deleted this rule. Now direct on 44.193.17.137:8080 ip it shows timeout- it is the proof that data is  secure .
-- DB SG (sg-08acbcb802f1a360f): 3306 ONLY from sg-00d24dcb1b1bedd81 (App SG). DB ka 0.0.0.0 also deleted.
+Proxy SG (sg-03106a9aae84dbcfc): 80 from 0.0.0.0/0 , 22 from My IP
+ App SG (sg-00d24dcb1b1bedd81): 8080 ONLY from sg-03106a9aae84dbcfc (Proxy SG ID mistakely wrote ). 0.0.0.0 deleted this rule. Now direct on 44.193.17.137:8080 ip it shows timeout- it is the proof that data is  secure .
+ DB SG (sg-08acbcb802f1a360f): 3306 ONLY from sg-00d24dcb1b1bedd81 (App SG). DB ka 0.0.0.0 also deleted.
 
 ## In Nginx config /etc/nginx/sites-available/student proxy_pass http://44.193.17.137:8080 .
 
